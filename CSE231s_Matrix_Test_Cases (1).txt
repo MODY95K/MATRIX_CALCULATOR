@@ -1,0 +1,179 @@
+================================================================================
+CSE231s - Matrix Operations Project: Test Cases & Expected Outputs
+================================================================================
+
+--------------------------------------------------------------------------------
+1. EXAMPLES 
+--------------------------------------------------------------------------------
+
+[Example 1: Addition (+)]
+Input:
+[1 -2.5 3;4 5.25 6;7 8 9.12]
++
+[3 4.2 10.2;12 -1 0;67 2 13]
+
+Expected Output:
+[4 1.7 13.2;16 4.25 6;74 10 22.12]
+
+
+[Example 2: Power (^)]
+Input:
+[1 -2.5;4 5.2]
+^
+2
+
+Expected Output:
+[-9 -15.5;24.8 17.04]
+
+
+[Example 3: Transpose (T)]
+Input:
+[1 -2.5;4 5.2]
+T
+
+Expected Output:
+[1 4;-2.5 5.2]
+
+
+[Example 4: Determinant (D)]
+Input:
+[1 -2.5;4 5.2]
+D
+
+Expected Output:
+15.2
+
+
+[Example 5: Inverse (I)]
+Input:
+[1 -2.5;4 5.2]
+I
+
+Expected Output:
+[0.3421 0.1645;-0.2632 0.0658]
+
+
+[Example 6: Subtraction (-)]
+Input:
+[10 5;3 8]
+-
+[4 7;1 2]
+
+Expected Output:
+[6 -2;2 6]
+
+
+[Example 7: Multiplication (*)]
+Input:
+[1 2;3 4]
+*
+[5 6;7 8]
+
+Expected Output:
+[19 22;43 50]
+
+
+[Example 8: Division (/) - Computes A * B^-1]
+Input:
+[5 6;7 8]
+/
+[1 2;3 4]
+
+Expected Output:
+[-1 2;-2 3]
+
+
+[Example 9: Complex Numbers - Multiplication (*)]
+(Note: Verify your specific 'i' vs 'j' and spacing convention against your parser)
+Input:
+[1+2i 3;0 4-1i]
+*
+[2 1-1i;5i 2]
+
+Expected Output:
+[2+19i 9+1i;5+20i 8-2i]
+
+
+[Example 10: Complex Numbers - Determinant (D)]
+Input:
+[2+1i 3;1-1i 4]
+D
+
+Expected Output:
+5+7i
+
+
+--------------------------------------------------------------------------------
+3. ERROR CASES
+--------------------------------------------------------------------------------
+[Error - Inconsistent Number of Columns]
+Input:
+[1 -2.5 10;4 5.2]
+
+Expected Output:
+ERROR
+
+
+[Error - Non-Square Matrix for Determinant (D)]
+Input:
+[1 -2.5 10;4 5.2 12]
+D
+
+Expected Output:
+ERROR
+
+
+[Error - Size Mismatch for Multiplication (*)]
+Input:
+[1 -2.5 3;4 5.25 6;7 8 9.12]
+*
+[3 4.2 10.2;12 -1 0]
+
+Expected Output:
+ERROR
+
+
+[Error: Non-Square Matrix in Power (^) or Inverse (I)]
+Input:
+[1 2 3;4 5 6]
+I
+
+Expected Output:
+ERROR
+
+
+[Error: Non-Positive or Non-Integer Exponent in Power (^)]
+Input:
+[1 2;3 4]
+^
+-2
+
+Expected Output:
+ERROR
+
+
+[Error: Size Mismatch in Addition (+) or Subtraction (-)]
+Input:
+[1 2;3 4]
++
+[1 2 3;4 5 6]
+
+Expected Output:
+ERROR
+
+
+[Error: Singular Matrix (Determinant = 0) in Inverse (I) or Division (/)]
+Input:
+[1 2;2 4]
+I
+
+Expected Output:
+ERROR
+
+
+[Error: Missing/Malformed Brackets or Invalid Characters]
+Input:
+[1 2;3 4
+
+Expected Output:
+ERROR
